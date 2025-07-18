@@ -1,15 +1,11 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import Page from './pages/index.vue'
+</script>
 
 <template>
-  <UApp>
-    <AppHeader />
-
-    <div class="p-4 prose dark:prose-invert">
-      <RouterView />
-    </div>
-
-    <AppFooter />
-  </UApp>
+  <div class="p-4">
+    <Page />
+  </div>
 </template>
 
 <style scoped></style>

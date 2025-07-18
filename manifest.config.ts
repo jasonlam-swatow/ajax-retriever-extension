@@ -22,9 +22,7 @@ export default {
   version_name: version,
   manifest_version: 3,
   // key: '',
-  action: {
-    default_popup: "src/ui/action-popup/index.html",
-  },
+  // no browser action popup
   background: {
     service_worker: "src/background/index.ts",
     type: "module",
@@ -37,20 +35,14 @@ export default {
       run_at: "document_end",
     },
   ],
-  side_panel: {
-    default_path: "src/ui/side-panel/index.html",
-  },
-  devtools_page: "src/devtools/index.html",
-  options_page: "src/ui/options-page/index.html",
+  // side panel, devtools and options pages removed
   offline_enabled: true,
   host_permissions: ["<all_urls>"],
-  permissions: ["storage", "tabs", "background", "sidePanel", "webRequest", "webRequestBlocking", "<all_urls>"],
+  permissions: ["storage", "tabs", "background", "webRequest", "webRequestBlocking", "<all_urls>"],
   web_accessible_resources: [
     {
       resources: [
-        "src/ui/setup/index.html",
         "src/ui/content-script-iframe/index.html",
-        "src/ui/devtools-panel/index.html",
         "src/content-script/inject.js",
       ],
       matches: ["<all_urls>"],
