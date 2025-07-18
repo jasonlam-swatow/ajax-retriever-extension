@@ -4,6 +4,7 @@ import { defineConfig } from "vite"
 import vue from "@vitejs/plugin-vue"
 import vueDevTools from "vite-plugin-vue-devtools"
 import TurboConsole from "unplugin-turbo-console/vite"
+import tailwindcss from "@tailwindcss/vite"
 import "dotenv/config"
 
 // @ts-expect-error commonjs module
@@ -56,6 +57,8 @@ export default defineConfig({
     vueDevTools(),
 
     vue(),
+
+    tailwindcss(),
 
     TurboConsole(),
 
