@@ -3,10 +3,7 @@ import { fileURLToPath } from "node:url"
 import { defineConfig } from "vite"
 import vue from "@vitejs/plugin-vue"
 import vueDevTools from "vite-plugin-vue-devtools"
-import VueRouter from "unplugin-vue-router/vite"
 import TurboConsole from "unplugin-turbo-console/vite"
-import VueI18nPlugin from "@intlify/unplugin-vue-i18n/vite"
-import ui from "@nuxt/ui/vite"
 import "dotenv/config"
 
 // @ts-expect-error commonjs module
@@ -16,12 +13,6 @@ import { dirname, relative, resolve } from "node:path"
 const IS_DEV = process.env.NODE_ENV === "development"
 const PORT = Number(process.env.PORT) || 3303
 
-const getImmediateDirectories = (path: string) =>
-  fs
-    .readdirSync(path, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-
 export default defineConfig({
   base: IS_DEV ? `/` : "",
 
@@ -30,9 +21,7 @@ export default defineConfig({
     sourcemap: IS_DEV ? "inline" : false,
     rollupOptions: {
       input: {
-        setup: resolve(__dirname, "src/ui/setup/index.html"),
         iframe: resolve(__dirname, "src/ui/content-script-iframe/index.html"),
-        devtoolsPanel: resolve(__dirname, "src/ui/devtools-panel/index.html"),
       },
     },
     terserOptions: {
@@ -66,57 +55,7 @@ export default defineConfig({
 
     vueDevTools(),
 
-    VueI18nPlugin({
-      include: "src/locales/**",
-      globalSFCScope: true,
-      compositionOnly: true,
-    }),
-
-    VueRouter({
-      dts: "src/types/typed-router.d.ts",
-      routesFolder: getImmediateDirectories("src/ui").map((dir) => ({
-        src: `src/ui/${dir}/pages`,
-        path: `${dir}/`,
-      })),
-    }),
-
     vue(),
-
-    ui({
-      autoImport: {
-        imports: [
-          "vue",
-          "vue-router",
-          "pinia",
-          "@vueuse/core",
-          { "vue-router/auto": ["definePage"] },
-          { "vue-i18n": ["useI18n", "t"] },
-          {
-            "webextension-polyfill": [["=", "browser"]],
-          },
-        ],
-        dts: "src/types/auto-imports.d.ts",
-        dirs: ["src/composables/**", "src/stores/**", "src/utils/**"],
-        vueTemplate: true,
-        viteOptimizeDeps: true,
-        eslintrc: {
-          enabled: true,
-          filepath: "src/types/.eslintrc-auto-import.json",
-        },
-      },
-      components: {
-        dirs: ["src/components"],
-        dts: "src/types/components.d.ts",
-        directoryAsNamespace: true,
-        globalNamespaces: ["account", "state"],
-      },
-      ui: {
-        colors: {
-          primary: "green",
-          neutral: "slate",
-        },
-      },
-    }),
 
     TurboConsole(),
 
